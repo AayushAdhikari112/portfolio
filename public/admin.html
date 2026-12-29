@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Admin panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+  <main class="login" id="login" hidden>
+    <div class="login-art" aria-hidden="true">
+      <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+      <p>Your portfolio,<br>your words.</p>
+    </div>
+    <div class="login-side">
+      <form id="login-form">
+        <h1>Admin login</h1>
+        <p class="sub">Sign in to edit your site and read your messages.</p>
+        <label>Username<input name="username" required autocomplete="username"></label>
+        <label>Password
+          <span class="secret">
+            <input name="password" type="password" required autocomplete="current-password">
+            <button type="button" id="peek" aria-pressed="false">Show</button>
+          </span>
+        </label>
+        <button class="btn primary" type="submit">Log in</button>
+        <p class="error" role="alert"></p>
+        <a href="/">Back to the site</a>
+      </form>
+    </div>
+  </main>
+
+  <div id="panel" hidden>
+    <aside class="side" id="side">
+      <div class="brand"><i id="mark">A</i><span>Admin panel</span></div>
+      <nav id="tabs" aria-label="Sections"></nav>
+      <div class="side-foot">
+        <a class="side-link" href="/" target="_blank" rel="noopener">View site</a>
+        <button type="button" class="side-link" id="logout">Log out</button>
+      </div>
+    </aside>
+    <div class="backdrop" id="backdrop"></div>
+    <main class="main">
+      <button type="button" class="btn menu" id="menu" aria-controls="side" aria-expanded="false">Menu</button>
+      <header class="head">
+        <h1 id="heading"></h1>
+        <p id="subheading"></p>
+      </header>
+      <div id="view"></div>
+    </main>
+  </div>
+  <div class="toast" id="notice" role="status"></div>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
